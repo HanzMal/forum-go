@@ -1,0 +1,12 @@
+version: '3'
+services:
+  db:
+    image: mysql:8.0  # jangan latest, biar ga tiba2 breaking
+    container_name: forum-go-local
+    ports:
+            - "3306:3306"
+    environment:
+            - MYSQL_ROOT_PASSWORD=ForumPassword
+            - MYSQL_DATABASE=forum
+    volumes:
+            - /home/codeandev07/lab/forum_go_mysql/db:/var/lib/mysql
